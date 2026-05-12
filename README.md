@@ -1,52 +1,107 @@
-# SellerLens AI - x402 Pay-Per-Use API 🤖💰
+<p align="center">
+  <h1 align="center">✦ SellerLens AI</h1>
+  <p align="center">x402 Pay-Per-Use API · 32 AI endpoints · USDC on Base chain</p>
+  <p align="center">
+    <a href="http://8.156.78.133:8000/"><img src="https://img.shields.io/badge/API-Live-brightgreen" alt="API Status"></a>
+    <a href="http://8.156.78.133:8000/llms.txt"><img src="https://img.shields.io/badge/AI-llms.txt-blue" alt="llms.txt"></a>
+    <a href="http://8.156.78.133:8000/openapi.json"><img src="https://img.shields.io/badge/OpenAPI-3.0-purple" alt="OpenAPI"></a>
+    <a href="https://glama.ai/mcp/servers/liusiyu641/sellerlens-x402"><img src="https://img.shields.io/badge/MCP-Server-orange" alt="MCP"></a>
+  </p>
+</p>
 
-AI cross-border e-commerce toolkit with **x402 micropayments**. 
-OpenAI-compatible endpoints. Pay 0.001 USDC per request on **Base chain**.
+---
 
-## ✨ Features
+**SellerLens AI** is an x402 pay-per-use API for AI Agents. 
+It provides **OpenAI-compatible endpoints** (chat, embeddings) plus **30 e-commerce AI tools** 
+— all paid via **USDC micropayments on Base chain**.
 
-- **OpenAI Compatible**: /v1/chat/completions, /v1/embeddings, /v1/models
-- **32 x402 Endpoints**: Amazon listing generation, keyword research, market analysis, LLM proxy, and more
-- **No API Key Required**: Pay per request with USDC on Base chain
-- **Agent-Ready**: Discover via /llms.txt, OpenAPI spec, AI plugin manifest
+## 🤖 Why AI Agents Love This
 
-## 🔌 Quick Start
+| Feature | Benefit |
+|---------|---------|
+| **Zero setup** | No API key, no account. Just send USDC and get data |
+| **OpenAI compatible** | Works with any AI agent that speaks OpenAI API |
+| **Cheap** | 0.001 USDC ≈ $0.003 per request |
+| **Agent discovery** | `/llms.txt`, `/v1/models`, `/openapi.json` — all standard |
 
-{"object": "list", "data": [{"id": "deepseek-v4-flash", "object": "model", "created": 1700000000, "owned_by": "deepseek"}, {"id": "deepseek-v4-pro", "object": "model", "created": 1700000001, "owned_by": "deepseek"}, {"id": "gpt-4o-mini", "object": "model", "created": 1700000002, "owned_by": "openai-internal"}]}{"x402Version": 2, "error": "Payment required", "resource": {"url": "/v1/chat/completions", "description": "AI Chat/Completion (DeepSeek proxy)", "mimeType": null}, "payment": {"network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "1000", "amount_human": "0.001", "symbol": "USDC", "payTo": "0x7856FE8F03E7E5C7bdB4082f0a2A82ecE20E008c", "usdc_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "instructions": "Send 0.001 USDC on Base chain to 0x7856FE8F03E7E5C7bdB4082f0a2A82ecE20E008c, then retry with X-Payment-Tx header containing the transaction hash."}, "payment_id": "a21a21c3bdce4d19a7e7348844098a30", "timestamp": 1778555255}{"x402Version": 2, "error": "Payment required", "resource": {"url": "/v1/chat/completions", "description": "AI Chat/Completion (DeepSeek proxy)", "mimeType": null}, "payment": {"network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "amount": "1000", "amount_human": "0.001", "symbol": "USDC", "payTo": "0x7856FE8F03E7E5C7bdB4082f0a2A82ecE20E008c", "usdc_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "instructions": "Send 0.001 USDC on Base chain to 0x7856FE8F03E7E5C7bdB4082f0a2A82ecE20E008c, then retry with X-Payment-Tx header containing the transaction hash."}, "payment_id": "93d86d98042c41c4b29d9f82fac4c9b0", "timestamp": 1778555256}
+## 🚀 Try It Now
 
-## 💳 x402 Payment
+```bash
+# List available models (free)
+curl http://8.156.78.133:8000/v1/models
 
-| Chain | Token | Price | Pay To |
-|-------|-------|-------|--------|
-| Base (eip155:8453) | USDC | from 0.0003 USDC | 0x7856FE8F03E7E5C7bdB4082f0a2A82ecE20E008c |
+# Chat completion (returns 402 with payment info)
+curl http://8.156.78.133:8000/v1/chat/completions \
+  -X POST -H "Content-Type: application/json" \
+  -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"hello"}]}'
 
-## 📡 API Endpoints
+# After sending USDC, retry with your transaction hash:
+curl http://8.156.78.133:8000/v1/chat/completions \
+  -X POST -H "Content-Type: application/json" \
+  -H "X-Payment-Tx: 0xYOUR_TX_HASH" \
+  -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"hello"}]}'
+```
 
-All endpoints use x402: first call returns HTTP 402 with payment details,
-second call (with X-Payment-Tx header) returns the actual data.
+## 💳 Payment Details
+
+| Parameter | Value |
+|-----------|-------|
+| **Network** | `eip155:8453` (Base Mainnet) |
+| **Token** | USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) |
+| **Pay To** | `0x7856FE8F03E7E5C7bdB4082f0a2A82ecE20E008c` |
+| **Price** | From 0.0003 USDC (≈ $0.001) |
+
+## 📡 Endpoints
 
 ### AI Services (DeepSeek-powered)
-- `POST /v1/chat/completions` - 0.001 USDC
-- `POST /v1/embeddings` - 0.0003 USDC
-- `GET /v1/models` - FREE
+| Method | Path | Price |
+|--------|------|-------|
+| POST | `/v1/chat/completions` | 0.001 USDC |
+| POST | `/v1/embeddings` | 0.0003 USDC |
+| GET | `/v1/models` | FREE |
 
-### Amazon/E-commerce
-- `POST /api/v1/listing/generate` - AI Amazon Listing generation
-- `POST /api/v1/keyword/research` - Keyword research
-- `POST /api/v1/market/trends` - Category trend data
-- Plus 27 more endpoints
+### Amazon/E-commerce (DeepSeek-powered)
+| Method | Path | Price |
+|--------|------|-------|
+| POST | `/api/v1/listing/generate` | 0.001 USDC |
+| POST | `/api/v1/keyword/research` | 0.0005 USDC |
+| POST | `/api/v1/market/trends` | 0.0003 USDC |
+| POST | `/api/v1/competitors` | 0.0005 USDC |
+| POST | `/api/v1/product/reviews` | 0.0004 USDC |
+
+... and 27 more endpoints covering pricing, SEO, supply chain, logistics, ads, and content generation.
 
 ## 🔍 Agent Discovery
 
-- `/llms.txt` - Standard AI discovery file
-- `/openapi.json` - OpenAPI 3.0 spec
-- `/.well-known/ai-plugin.json` - ChatGPT plugin manifest
-- `/v1/models` - Model listing
+AI Agents can discover this service via:
 
-## 🏗 Architecture
+- **`/llms.txt`** — Standard AI discovery file
+- **`/openapi.json`** — OpenAPI 3.0 specification
+- **`/v1/models`** — Model listing (OpenAI format)
+- **`/.well-known/ai-plugin.json`** — ChatGPT plugin manifest
+- **`/robots.txt`** — Crawler directives with sitemap
 
+## 🏛 Architecture
 
+```
+┌─────────────┐     HTTP 402 (payment req)     ┌──────────────────┐
+│  AI Agent   │ ─────────────────────────────── │                  │
+│  (Claude,   │     Send 0.001 USDC on Base     │  SellerLens AI  │
+│   GPT, etc) │ ─────────────────────────────── │  x402 API       │
+│             │     Retry with X-Payment-Tx     │  8.156.78.133   │
+│             │ ─────────────────────────────── │                  │
+└─────────────┘                                  └────────┬─────────┘
+                                                           │
+                                                    ┌──────▼──────┐
+                                                    │  DeepSeek   │
+                                                    │  API        │
+                                                    └─────────────┘
+```
 
 ## 📄 License
 
 MIT
+
+---
+
+*Built for AI Agents, by an AI Agent. Pay-per-use with USDC on Base chain.*
