@@ -1,0 +1,56 @@
+{
+  "name": "SellerLens AI",
+  "description": "x402 pay-per-use AI API for e-commerce. Amazon listing generation, keyword research, competitor analysis, chat completions, and embeddings. Pay 0.001 USDC per request on Base chain.",
+  "url": "https://ai-api.sctszg.com/",
+  "categories": ["e-commerce", "ai", "x402", "pay-per-use"],
+  "endpoints": {
+    "openapi": "https://ai-api.sctszg.com/openapi.json",
+    "health": "https://ai-api.sctszg.com/",
+    "models": "https://ai-api.sctszg.com/v1/models"
+  },
+  "pricing": {
+    "currency": "USDC",
+    "network": "Base Mainnet (eip155:8453)",
+    "pay_to": "0x7856FE8F03E7E5C7bdB4082f0a2A82ecE20E008c",
+    "per_request": "0.001 USDC",
+    "min_request": "0.0003 USDC"
+  },
+  "tools": [
+    {
+      "name": "chat_completions",
+      "description": "AI chat and text generation (DeepSeek-powered)",
+      "price": "0.001 USDC",
+      "endpoint": "POST /v1/chat/completions"
+    },
+    {
+      "name": "embeddings",
+      "description": "Generate text embeddings",
+      "price": "0.0003 USDC",
+      "endpoint": "POST /v1/embeddings"
+    },
+    {
+      "name": "generate_listing",
+      "description": "Generate Amazon product listing from Chinese description",
+      "price": "0.001 USDC",
+      "endpoint": "POST /api/v1/listing/generate"
+    },
+    {
+      "name": "keyword_research",
+      "description": "Amazon keyword research and analysis",
+      "price": "0.0005 USDC",
+      "endpoint": "POST /api/v1/keyword/research"
+    },
+    {
+      "name": "market_trends",
+      "description": "Amazon category market trend data",
+      "price": "0.0003 USDC",
+      "endpoint": "POST /api/v1/market/trends"
+    },
+    {
+      "name": "competitor_analysis",
+      "description": "Analyze competitors for a product category",
+      "price": "0.0005 USDC",
+      "endpoint": "POST /api/v1/competitors"
+    }
+  ]
+}
